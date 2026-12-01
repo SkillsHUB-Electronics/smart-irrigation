@@ -1,0 +1,27 @@
+﻿No,Section,Part,Specification,Qty
+1,Main components,Single-board computer,Raspberry Pi 5,1
+2,Main components,microSD card,"16 GB or more, Raspberry Pi OS 64-bit",1
+3,Main components,Touch display,"7"", 1024 × 600, HDMI video, one micro-USB port for power and touch",1
+4,Main components,USB camera,"UVC, 1280 × 720",1
+5,Main components,Soil moisture sensor,"Capacitive v2, analog output",1
+6,Main components,Analog-to-digital converter,"ADS1115 module, I2C address 0x48",1
+7,Main components,Current and voltage monitor,INA219 module; addresses 0x40 and 0x41 (bridge A0 on one),2
+8,Main components,Relay module,"1 channel, usable with a 3.3 V input",1
+9,Main components,Water pump,DC 12 V,1
+10,Main components,Sprinkler,Fits the pump outlet,1
+11,Main components,RGB LED,"Common cathode, 5 mm or module (not a power LED)",1
+12,Power,Solar panel,For a 12 V system; check short-circuit current against the INA219 limit,1
+13,Power,Solar charge controller,"12 V, with load output",1
+14,Power,Battery,12 V 7 Ah (lead-acid assumed),1
+15,Power,Buck converter,"12 V to 5.1 V, 5 A or more, USB-C output or lead",1
+16,Power,Fuse and holder,Next to the battery; rating to suit the pump and wiring (for example 10 A),1
+17,Small parts and cables,Resistor,"220–330 Ω, for the RGB LED (not needed if the module has them)",3
+18,Small parts and cables,Diode,"Flyback diode across the pump, rated above the pump current",1
+19,Small parts and cables,HDMI cable,micro-HDMI (Pi) to HDMI (display),1
+20,Small parts and cables,USB cable,"USB-A to micro-USB, data capable (display power and touch)",1
+21,Small parts and cables,Jumper wires,For the GPIO header and I2C,1 set
+22,Small parts and cables,Power wire and terminals,Thick enough for the pump and battery current,1 set
+23,Mechanical and plant,Water tank and tubing,For the pump and sprinkler,1 set
+24,Mechanical and plant,"Pot, soil and tomato plant",,1
+25,Mechanical and plant,Enclosure,Keeps electronics away from water and sun,1
+26,Mechanical and plant,Cooler for the Pi 5,"Recommended, especially in a closed box",1

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 780" width="1350" height="780" font-family="Segoe UI, Arial, sans-serif">
+<title>Smart Irrigation – System Block Diagram</title><defs>
+<marker id="m-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb2"/></marker>
+<marker id="m-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="m-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#148f77"/></marker>
+<marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34495e"/></marker>
+</defs><rect width="1350" height="780" fill="#ffffff"/>
+<text x="675" y="32" font-size="22" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Smart Irrigation – System Block Diagram</text>
+<rect x="15" y="46" width="1320" height="308" rx="12" fill="#fdf3ec"/>
+<text x="29" y="66" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">POWER SUPPLY</text>
+<rect x="15" y="405" width="420" height="338" rx="12" fill="#eef4fb"/>
+<text x="29" y="733" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">INPUT</text>
+<rect x="445" y="405" width="190" height="338" rx="12" fill="#e9f6ee"/>
+<text x="459" y="733" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">PROCESSING</text>
+<rect x="645" y="405" width="690" height="338" rx="12" fill="#f4f1fa"/>
+<text x="659" y="733" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">OUTPUT</text>
+<path d="M200 110L250 110" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M410 110L460 110" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M620 110L720 110" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M200 200L540 200L540 140" fill="none" stroke="#c0392b" stroke-width="2.5" marker-start="url(#m-power)" marker-end="url(#m-power)"/>
+<path d="M800 140L800 425" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M800 258L540 258L540 285" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<circle cx="800" cy="258" r="4.5" fill="#c0392b"/>
+<path d="M540 345L540 425" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M330 140V194A6 6 0 0 1 330 206L330 375L490 375L490 425" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M750 140V252A6 6 0 0 1 750 264L750 375L590 375L590 425" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M200 455L250 455" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M410 455L435 455L435 454.87L460 454.87" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M410 565L435 565L435 565.07L460 565.07" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M620 454.87L670 454.87L670 455L720 455" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M880 455L930 455" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M1090 455L1140 455" fill="none" stroke="#148f77" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#m-water)"/>
+<path d="M620 549.99L670 549.99L670 550L720 550" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M620 670.05L670 670.05L670 670L720 670" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#m-power)"/>
+<path d="M620 699.92L670 699.92L670 700L720 700" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<rect x="40" y="80" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="120" y="107" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Solar Panel</text>
+<text x="120" y="124" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">rating set in UI</text>
+<rect x="250" y="80" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="330" y="107" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">INA219 #1</text>
+<text x="330" y="124" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">solar, 0x40</text>
+<rect x="460" y="80" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="540" y="107" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">SCC</text>
+<text x="540" y="124" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">charge controller</text>
+<rect x="720" y="80" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="800" y="107" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">INA219 #2</text>
+<text x="800" y="124" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">load, 0x41</text>
+<rect x="40" y="170" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="120" y="197" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Battery</text>
+<text x="120" y="214" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">12 V 7 Ah + fuse</text>
+<rect x="460" y="285" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="540" y="312" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Buck 5.1 V</text>
+<text x="540" y="329" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">5 A or more</text>
+<rect x="40" y="425" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="120" y="452" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Soil Sensor</text>
+<text x="120" y="469" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">capacitive v2, analog</text>
+<rect x="250" y="425" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="330" y="452" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">ADS1115</text>
+<text x="330" y="469" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">ADC, 0x48</text>
+<rect x="250" y="535" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="330" y="562" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">USB Camera</text>
+<text x="330" y="579" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">tomato leaves</text>
+<rect x="460" y="425" width="160" height="290" rx="8" fill="#ffffff" stroke="#1e7d4b" stroke-width="2.5"/>
+<text x="540" y="535" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Raspberry Pi 5</text>
+<text x="540" y="552" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">Watering control</text>
+<text x="540" y="568" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">Grow light schedule</text>
+<text x="540" y="584" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">Battery protection</text>
+<text x="540" y="600" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">Dashboard and log</text>
+<text x="540" y="616" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">Leaf check</text>
+<rect x="720" y="425" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="800" y="452" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Relay</text>
+<text x="800" y="469" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">1 channel</text>
+<rect x="930" y="425" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="1010" y="452" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Water Pump</text>
+<text x="1010" y="469" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">DC 12 V</text>
+<rect x="1140" y="425" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="1220" y="452" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Sprinkler</text>
+<text x="1220" y="469" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">fed by the pump</text>
+<rect x="720" y="520" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="800" y="547" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">RGB LED</text>
+<text x="800" y="564" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">common cathode</text>
+<rect x="720" y="655" width="160" height="60" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="800" y="682" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">7" Display</text>
+<text x="800" y="699" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">touch, 1024×600</text>
+<text x="826" y="245" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="400" letter-spacing="0">12 V</text>
+<text x="350" y="300" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">I2C</text>
+<text x="732" y="320" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">I2C</text>
+<text x="225" y="449" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">analog</text>
+<text x="422.5" y="449" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">I2C</text>
+<text x="422.5" y="559" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">USB</text>
+<text x="645" y="448.87" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">GPIO17</text>
+<text x="905" y="449" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="400" letter-spacing="0">12 V</text>
+<text x="1115" y="449" font-size="12" fill="#148f77" text-anchor="middle" font-weight="400" letter-spacing="0">water</text>
+<text x="660" y="543.99" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">GPIO5/6/13</text>
+<text x="645" y="664.05" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="400" letter-spacing="0">USB</text>
+<text x="645" y="693.92" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">HDMI</text>
+<path d="M30 762H70" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="" marker-end="url(#m-power)"/>
+<text x="80" y="766" font-size="13" fill="#1b2631" text-anchor="start" font-weight="400" letter-spacing="0">Power</text>
+<path d="M145.1 762H185.1" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="" marker-end="url(#m-signal)"/>
+<text x="195.1" y="766" font-size="13" fill="#1b2631" text-anchor="start" font-weight="400" letter-spacing="0">Signal / data</text>
+<path d="M316.36 762H356.36" stroke="#148f77" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#m-water)"/>
+<text x="366.36" y="766" font-size="13" fill="#1b2631" text-anchor="start" font-weight="400" letter-spacing="0">Water</text>
+<text x="1320" y="767" font-size="12.5" fill="#566573" text-anchor="end" font-weight="400" letter-spacing="0">A dot is a joint, a small arc is a crossing. Common ground not drawn.</text>
+</svg>

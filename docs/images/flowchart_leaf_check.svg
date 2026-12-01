@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 1030" width="840" height="1030" font-family="Segoe UI, Arial, sans-serif">
+<title>Leaf Check – what happens after Take Photo</title><defs>
+<marker id="m-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb2"/></marker>
+<marker id="m-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="m-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#148f77"/></marker>
+<marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34495e"/></marker>
+</defs><rect width="840" height="1030" fill="#ffffff"/>
+<text x="420" y="32" font-size="22" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Leaf Check – what happens after Take Photo</text>
+<path d="M280 108L280 150" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 212L280 252" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 314L280 354" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 556L280 596" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 938L280 972" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 450L280 494" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 692L280 736" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 832L280 876" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 402L490 402" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 644L490 644" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 784L490 784" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M710 402L780 402L780 994L410 994" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M710 644L780 644L780 994L410 994" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M710 784L780 784L780 994L410 994" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<rect x="150" y="60" width="260" height="48" rx="24.0" fill="#e9f6ee" stroke="#1e7d4b" stroke-width="1.5"/>
+<text x="280" y="89" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Take Photo</text>
+<path d="M164 150H410L396 212H150Z" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="177" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">White LED on,</text>
+<text x="280" y="195" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">take and save the photo</text>
+<rect x="150" y="252" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="279" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Cut out the square</text>
+<text x="280" y="297" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">inside the guide box</text>
+<path d="M280.0 354L410 402.0L280.0 450L150 402.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="398" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Enough leaf</text>
+<text x="280" y="416" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">colour?</text>
+<rect x="150" y="494" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="521" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Run the model on</text>
+<text x="280" y="539" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">the Raspberry Pi</text>
+<path d="M280.0 596L410 644.0L280.0 692L150 644.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="640" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Confidence at</text>
+<text x="280" y="658" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">least 85 %?</text>
+<path d="M280.0 736L410 784.0L280.0 832L150 784.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="780" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Best class is</text>
+<text x="280" y="798" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">healthy?</text>
+<rect x="150" y="876" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="912" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Result: looks healthy</text>
+<rect x="150" y="972" width="260" height="44" rx="22.0" fill="#e9f6ee" stroke="#1e7d4b" stroke-width="1.5"/>
+<text x="280" y="999" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Show on the card and log</text>
+<rect x="490" y="371" width="220" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="600" y="407" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Result: no leaf found</text>
+<rect x="490" y="613" width="220" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="600" y="649" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Result: not sure</text>
+<rect x="490" y="753" width="220" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="600" y="780" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Result:</text>
+<text x="600" y="798" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">possible disease</text>
+<text x="294.72" y="466" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="294.72" y="708" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="294.72" y="848" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="427.48" y="396" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+<text x="427.48" y="638" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+<text x="427.48" y="778" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+</svg>

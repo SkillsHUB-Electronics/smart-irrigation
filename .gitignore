@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+data_sim/
+.claude/settings.local.json
+
+# passwords and keys - never commit
+secrets.txt
+*.secret
+.env
+.env.*
+id_ed25519*
+id_rsa*
+*.pem
+*.key
+
+*.img
+*.img.xz
+*.exe
+
+# training data and checkpoints stay on the training PC
+datasets/
+*.pt
+*.pth
+*.zip
+
+# private working notes, kept on this PC only
+CLAUDE.md

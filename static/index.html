@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Irrigation</title>
+<style>
+  * { box-sizing: border-box; }
+  /* every device shows the layout of the 7" screen: 1024x600 minus taskbar and title bar */
+  html { background: #000; }
+  body { position: relative; width: 1024px; height: 538px; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden;
+         font: 14px system-ui, sans-serif; color: #101828; background: linear-gradient(#e9f7f0, #f6fbf8); }
+  [hidden] { display: none !important; }
+  svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  button, input { font: inherit; color: inherit; }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 6px 14px;
+           border: 1px solid #d5ddd9; border-radius: 10px; background: #fff; font-weight: 600; cursor: pointer; }
+  button.on { background: linear-gradient(#13923a, #0b7a2c); border-color: #0b7a2c; color: #fff; }
+  button:disabled { opacity: .4; }
+  input { min-height: 36px; padding: 4px 10px; border: 1px solid #d5ddd9; border-radius: 8px; background: #fff; }
+  input[type=checkbox] { width: 24px !important; min-height: 24px; }
+
+  header { position: relative; display: flex; align-items: center; gap: 8px; height: 62px; flex: none; padding: 0 12px;
+           background: #fff; box-shadow: 0 2px 8px #0b7a2c1a; }
+  .brand { display: flex; align-items: center; gap: 8px; width: 290px; }
+  .brand h1 { margin: 0; font-size: 22px; font-style: italic; line-height: 1.1; }
+  .brand p { margin: 0; font-size: 11px; font-weight: 500; }
+  header button { z-index: 1; height: 38px; min-height: 38px; box-shadow: 0 2px 6px #0000000f; }
+  header button svg { color: #0b7a2c; }
+  header button.on svg { color: #fff; }
+  #decor { position: absolute; right: 0; top: 0; }
+
+  main { flex: 1; min-height: 0; overflow: auto; z-index: 1; padding: 8px; display: none; gap: 8px; align-content: start;
+         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  main.show { display: grid; }
+  section { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 2px 10px #1b4d3014; }
+  h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 16px; }
+  h2 > svg { color: #0b9a35; }
+  .muted { color: #667085; font-size: 13px; }
+  .warn { color: #d97706; }
+  .ok { color: #0b7a2c; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 5px 0; }
+  label input { width: 130px; }
+  img { display: block; max-width: 100%; max-height: 300px; border-radius: 10px; }
+  .live, .liveOff { width: 100%; aspect-ratio: 16 / 9; background: #1d2939; border-radius: 10px; }
+  .liveOff { display: flex; align-items: center; justify-content: center; color: #d0d5dd; }
+
+  /* dashboard */
+  #home.show { grid-template-columns: 222px 1fr 318px; grid-template-rows: 332px 114px; overflow: hidden; }
+  #home section { min-height: 0; overflow: hidden; }
+  #soil { grid-row: 1 / 3; display: flex; flex-direction: column; }
+  .gauge { position: relative; text-align: center; height: 128px; flex: none; }
+  .gauge svg { display: block; width: 170px; margin: 0 auto; }
+  .gauge .value { position: absolute; left: 0; right: 0; top: 42px; font-size: 22px; font-weight: 800; }
+  .gauge .value svg { width: 32px; height: 30px; margin-bottom: 2px; }
+  #soilInfo { position: absolute; left: -6px; right: -6px; bottom: 6px; font-size: 12px; }
+  .line { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 4px; border: 0; border-radius: 0;
+          border-bottom: 1px solid #eef1f0; background: none; font-weight: 700; justify-content: flex-start; }
+  .line svg { color: #0b9a35; }
+  .badge { margin-left: auto; min-width: 68px; padding: 3px 10px; border-radius: 20px; text-align: center; background: #eaecf0; font-weight: 700; }
+  .badge.active { background: #d1f2d9; color: #0b5d22; }
+  .tile { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-top: 6px; padding: 4px 10px;
+          border: 0; background: #eef8f1; border-radius: 10px; text-align: left; justify-content: flex-start; font-weight: 400; }
+  .tile svg { color: #0b9a35; }
+  .tile small { display: block; font-size: 11px; }
+  .tile b { font-size: 14px; }
+  .tile .end { margin-left: auto; }
+
+  .camCard { display: flex; flex-direction: column; }
+  /* camera page: one large card */
+  #camera.show { grid-template-columns: 1fr; grid-template-rows: 448px; overflow: hidden; }
+  #camera .camCard { min-height: 0; padding: 6px; }
+  .camHead { display: flex; align-items: center; gap: 10px; flex: none; height: 46px; padding: 0 14px; color: #fff;
+             background: linear-gradient(#0d7a2c, #065a1f); border-radius: 10px 10px 0 0; }
+  .camHead h2 { margin: 0; font-size: 20px; }
+  .camHead .pill { background: #0b4f1d; color: #fff; }
+  .camHead .fullBtn { color: #fff; }
+  #camera .live, #camera .liveOff { border-radius: 0 0 12px 12px; }
+  #camera .row button { min-height: 46px; font-size: 17px; }
+  #cam h2 small { font-size: 13px; }
+  .pill { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 20px; background: #eef1f3; font-size: 13px; }
+  .pill i { width: 9px; height: 9px; border-radius: 50%; background: #98a2b3; }
+  .pill.on { background: #e2f6e7; color: #0b7a2c; }
+  .pill.on i { background: #12b83f; }
+  .fullBtn { min-height: 30px; padding: 2px 4px; border: 0; background: none; }
+  .camCard .live, .camCard .liveOff { flex: 1; min-height: 0; aspect-ratio: auto; max-height: none; object-fit: cover; }
+  .camCard .row { margin-top: 8px; flex-wrap: nowrap; }
+  .camCard .row button { flex: 1; }
+  .camCard.full { position: absolute; inset: 0; z-index: 10; border-radius: 0; }
+  .camCard.full .live, #camera .camCard .live { object-fit: contain; }  /* whole picture: the guide box must be true */
+
+  .aiTop { display: flex; gap: 10px; }
+  .thumb { position: relative; width: 94px; height: 84px; flex: none; border-radius: 10px; background: #eef1f3; overflow: hidden;
+           display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: #667085; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tag { display: inline-block; padding: 4px 12px; border-radius: 20px; background: #eef1f3; color: #475467; font-weight: 700; }
+  .meter { height: 10px; border-radius: 6px; background: #e4e7ec; margin-top: 8px; }
+  .aiMark { margin-left: auto; padding: 1px 12px; border-radius: 20px; color: #fff; background: linear-gradient(90deg, #2e6bff, #c53ee8); }
+  .advice { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #eef8f1; }
+  .advice h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 14px; }
+  .advice h3 svg { color: #0b9a35; }
+  .advice ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.55; }
+  .tag.healthy { background: #d1f2d9; color: #0b5d22; }
+  .tag.disease { background: #fde3e1; color: #b42318; }
+  .tag.uncertain, .tag.no_leaf, .tag.unavailable { background: #fdf0d5; color: #93550a; }
+  .meter i { display: block; height: 100%; width: 0; border-radius: 6px; background: #12a83c; }
+  .aiNote { margin: 8px 0 0; font-size: 11px; color: #667085; }
+  .guide { position: absolute; z-index: 1; border: 2px dashed #fff; border-radius: 8px; box-shadow: 0 0 4px #000; pointer-events: none; }
+  .camCard:not(.full) { position: relative; }
+
+  .stats { display: flex; align-items: center; height: 58px; }
+  .stat { display: flex; align-items: center; gap: 8px; flex: 1; padding: 0 6px; border-left: 1px solid #e4e7ec; white-space: nowrap; }
+  .stat:first-child { border: 0; }
+  .stat small { display: block; font-size: 12px; }
+  .stat b { font-size: 16px; }
+  #batt { font-size: 28px; }
+  .battery { color: #0b9a35; }
+  .low .battery, .low #batt { color: #e11d1d; }
+
+  #eventsCard h2 button { margin-left: auto; min-height: 28px; padding: 0 4px; border: 0; background: none; color: #0b7a2c; font-size: 13px; }
+  ul.events { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  ul.events li { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-top: 1px solid #eef1f0; white-space: nowrap; overflow: hidden; }
+  ul.events svg { width: 18px; height: 18px; color: #0b9a35; }
+  ul.events .power { color: #f59e0b; }
+  #allEvents { position: absolute; inset: 40px 140px; z-index: 11; display: flex; flex-direction: column; box-shadow: 0 10px 40px #0005; }
+  #allEvents ul { overflow: auto; flex: 1; }
+
+  /* test page */
+  #test.show { grid-template-columns: 180px 1.3fr 1fr 1fr; grid-template-rows: 190px 252px; overflow: hidden; }
+  .panel { min-height: 0; overflow: hidden; padding: 0; border: 4px solid #fff; }
+  section.panel { padding: 0; }
+  .panel h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 15px; }
+  .panel small { font-weight: 400; font-size: 12px; }
+  .head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; color: #fff; background: linear-gradient(#0d7a2c, #065a1f); border-radius: 10px 10px 8px 8px; }
+  .head h2 { margin: 0; font-size: 17px; }
+  .head.tall { height: 52px; }
+  .side { grid-row: 1 / 3; display: flex; flex-direction: column; }
+  .item { justify-content: flex-start; gap: 10px; margin: 6px 6px 0; padding: 0 8px; min-height: 46px; border: 0; border-bottom: 1px solid #eef1f0; }
+  .item svg { color: #0b9a35; }
+  .item span { margin-left: auto; font-size: 20px; }
+  .item.sel { background: #d8f1dd; }
+  .plant { width: 100%; margin-top: auto; }
+  .output { grid-column: 2 / 5; }
+  .output #testNote { margin-left: auto; font-size: 12px; }
+  .outputs { display: flex; height: 140px; align-items: center; padding: 0 12px; gap: 14px; }
+  .pumpBox { display: flex; align-items: center; gap: 12px; padding-right: 14px; border-right: 1px solid #e4e7ec; }
+  .seg { display: flex; gap: 4px; margin-top: 10px; padding: 4px; border: 1px solid #d5ddd9; border-radius: 14px; }
+  .seg button { width: 84px; background: #eaecf0; border: 0; }
+  .seg button.on { background: linear-gradient(#13923a, #0b7a2c); }
+  .ledBox { flex: 1; }
+  .leds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .leds button { min-height: 46px; padding: 0 4px; gap: 5px; white-space: nowrap; }
+  .leds i { width: 14px; height: 14px; flex: none; border-radius: 50%; }
+  .soilRow { display: flex; align-items: center; gap: 8px; height: 104px; margin: 0 10px; border-bottom: 1px solid #e4e7ec; }
+  svg.i.big { width: 34px; height: 34px; color: #0b9a35; }
+  .miniGauge { position: relative; width: 96px; margin-left: auto; text-align: center; }
+  .miniGauge svg { display: block; width: 100%; }
+  .miniGauge b { position: absolute; left: 0; right: 0; bottom: -4px; font-size: 20px; white-space: nowrap; }
+  .airRow { display: flex; padding: 16px 6px; }
+  .airRow > div { display: flex; flex: 1; align-items: center; gap: 6px; }
+  .airRow b, .airRow span span { display: block; font-size: 13px; }
+  .inaTitle { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px; }
+  .meas { display: flex; align-items: center; gap: 8px; height: 40px; margin: 0 6px 6px; padding: 0 10px; border-radius: 10px; background: #e8f6ec; }
+  .meas .sym { width: 24px; text-align: center; font-weight: 800; color: #0b7a2c; }
+  .meas b { margin-left: auto; color: #0b6b27; font-size: 16px; white-space: nowrap; }
+  .check { grid-column: 2 / 5; grid-row: 1 / 3; }
+  #checks p { display: flex; justify-content: space-between; margin: 0 16px; padding: 14px 0; border-bottom: 1px solid #eef1f0; }
+
+  /* settings page */
+  #settings.show { grid-template-columns: repeat(12, 1fr); grid-template-rows: 50px 224px 152px; overflow: hidden; }
+  .modeBar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 4px 12px; }
+  .modeBar h2 { margin: 0 14px 0 0; }
+  .modeBar button { width: 130px; }
+  .info { display: flex; align-items: center; gap: 10px; padding: 4px 12px; border-radius: 10px; background: #eef8f1; font-size: 12px; }
+  .info > svg { color: #0b7a2c; }
+  .modeBar .info { margin-left: auto; line-height: 1.35; }
+  .third { grid-column: span 4; }
+  .solar { grid-column: span 5; }
+  .saveCard { grid-column: span 7; }
+  .panel .head + .fields { margin-top: 2px; }
+  #settings .head { height: 34px; }
+  .fields label { gap: 8px; height: 35px; margin: 0; padding: 0 10px; border-bottom: 1px solid #eef1f0; font-size: 13px; white-space: nowrap; }
+  .fields label:last-child { border: 0; }
+  .fields label svg { width: 18px; height: 18px; color: #0b9a35; }
+  .fields label span { margin-right: auto; }
+  .fields input { width: 112px; min-height: 30px; height: 30px; background: #f7f9f8; }
+  .fields input[type=checkbox] { width: 22px !important; height: 22px; min-height: 22px; accent-color: #0b7a2c; }
+  .fields input[type=number][name=led_brightness] { width: 58px; }
+  .fields input[type=range] { width: 100px; padding: 0; border: 0; background: none; accent-color: #12a83c; }
+  .fields.small label { height: 27px; }
+  .fields.small input { height: 24px; min-height: 24px; width: 150px; }
+  .cal { display: flex; gap: 8px; padding: 4px 8px; }
+  .cal button { flex: 1; min-height: 36px; padding: 0 4px; gap: 4px; font-size: 12px; white-space: nowrap; }
+  .cal svg { color: #0b9a35; }
+  .saveCard .info { margin: 22px 14px; padding: 14px; font-size: 14px; }
+  .saveCard button { margin-left: auto; }
+  .saveCard button svg { color: #fff; }
+  #testNote { min-height: 28px; padding: 0 8px; border: 0; background: none; color: #fff; text-decoration: underline; font-weight: 400; }
+
+  #hills { position: absolute; left: 0; bottom: 0; pointer-events: none; }
+  #msg { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; padding: 6px 18px; border-radius: 20px;
+         background: #101828; color: #fff; font-size: 13px; }
+  #msg:empty { display: none; }
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10q0 2 2 2h10q2 0 2-2L14 9V3M7.5 15h9"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 3-1 1 3 3 1-1 4 1 4-3 1-1 3-3-1-2 3-2-3-3 1-1-3-3-1 1-4-1-4 3-1 1-3 3 1z"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 10c0-4 3-6 8-6 0 4-3 6-8 6zM6 21h12"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-7 8-7 12a7 7 0 0 0 14 0c0-4-7-12-7-12z"/></symbol>
+  <symbol id="i-pump" viewBox="0 0 24 24"><path d="M5 10h14v9H5zM8 10V6h8v4M3 19h18M2 14h3M19 14h3"/><circle cx="12" cy="14.5" r="2"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0l-1 3H9zM2 10h2M20 10h2M4 3l2 2M20 3l-2 2"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M6 5h12v16H6zM9 3h6v4H9zM9 11h6M9 15h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM19 3v4M17 5h4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 4 20 4c1 10-5 16-13 14M4 21c3-6 7-9 11-11"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 9-13h-6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><path d="M6 4h12l3 11H3zM4.5 9.500h15M10 4 8 15M14 4l2 11M12 15v5M8 20h8"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 9v5M12 17v.1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h11M18 6h3M3 12h3M10 12h11M3 18h11M18 18h3"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-meter" viewBox="0 0 24 24"><path d="M3 18a9 9 0 1 1 18 0zM12 18l4-6M5.5 13h1.5M12 9v1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9l2 2 3-4M8 16l2 2 3-4M15 10h2M15 17h2"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9a4.5 4.5 0 1 1-4 0zM12 9v8"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M5 9h14v10H5zM12 9V5M9 16h6M2 13v3M22 13v3"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="12.5" r="1"/><circle cx="15" cy="12.5" r="1"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 12V4a1.5 1.5 0 0 1 3 0v7l6 1.5q2 .5 1.500 3L18 21h-7l-5-7q1-2 3 0z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><path d="M3 7h16v10H3zM19 10h2v4h-2M8 12h5M10.5 9.5v5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18q3 0 1.5-3t2-3H19q2 0 2-3a9 9 0 0 0-9-9zM7.5 11v.1M10 7.500v.1M15 7.500v.1"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4zM8 4v5h8V4M7 20v-6h10v6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <div class="brand">
+    <svg width="42" height="44" viewBox="0 0 42 44"><path d="M28 2s-13 17-13 27a13 13 0 0 0 26 0C41 19 28 2 28 2z" fill="none" stroke="#0e8f5a" stroke-width="3"/>
+      <path d="M2 18c14-2 22 8 20 24C8 42 0 32 2 18z" fill="#3cb54a"/><path d="M5 22c8 5 12 10 15 18" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
+    <div><h1>Smart Irrigation</h1><p>AI Plant Monitoring &amp; Automated Watering</p></div>
+  </div>
+  <button data-tab="home" class="on"><svg class="i"><use href="#i-grid"/></svg>Dashboard</button>
+  <button data-tab="camera"><svg class="i"><use href="#i-camera"/></svg>Camera</button>
+  <button data-tab="test"><svg class="i"><use href="#i-flask"/></svg>Test</button>
+  <button data-tab="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</button>
+  <svg id="decor" width="170" height="62" viewBox="0 0 170 62" aria-hidden="true">
+    <g fill="#4bae3a"><ellipse cx="112" cy="14" rx="26" ry="10" transform="rotate(28 112 14)"/><ellipse cx="150" cy="12" rx="28" ry="12" transform="rotate(-20 150 12)"/>
+      <ellipse cx="86" cy="50" rx="24" ry="9" transform="rotate(-24 86 50)"/><ellipse cx="160" cy="46" rx="22" ry="11" transform="rotate(34 160 46)"/></g>
+    <g fill="#2f8f2b"><ellipse cx="132" cy="6" rx="18" ry="8" transform="rotate(-40 132 6)"/><ellipse cx="104" cy="38" rx="18" ry="8" transform="rotate(16 104 38)"/></g>
+    <circle cx="130" cy="40" r="15" fill="#e8321f"/><circle cx="154" cy="30" r="13" fill="#f0452c"/><circle cx="125" cy="35" r="3" fill="#fff6"/>
+    <path d="M122 27l8 4 8-4-5 8h-6zM147 18l7 4 7-4-4 7h-6z" fill="#2f8f2b"/>
+  </svg>
+</header>
+
+<main id="home" class="show">
+  <section id="soil">
+    <h2><svg class="i"><use href="#i-sprout"/></svg>Soil Moisture</h2>
+    <div class="gauge">
+      <svg viewBox="0 0 170 92"><path d="M15 86a70 70 0 0 1 140 0" fill="none" stroke="#e4e7ec" stroke-width="13" stroke-linecap="round"/>
+        <path id="arc" d="M15 86a70 70 0 0 1 140 0" fill="none" stroke="#12a83c" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/></svg>
+      <div class="value"><svg id="soilWarn" class="i" style="color:#f58a07" hidden><use href="#i-warn"/></svg><div id="tomato">No data</div></div>
+      <div id="soilInfo"></div>
+    </div>
+    <div class="line" id="auto"><svg class="i"><use href="#i-drop"/></svg>Watering<span class="badge" id="autoBadge"></span></div>
+    <button class="line" id="pump"><svg class="i"><use href="#i-pump"/></svg>Pump<span class="badge" id="pumpBadge"></span></button>
+    <button class="line" data-go="test"><svg class="i"><use href="#i-bulb"/></svg>Grow Light<span class="badge" id="ledBadge"></span></button>
+    <button class="tile" data-go="settings"><svg class="i"><use href="#i-clip"/></svg><span><small>Light Schedule</small><b id="schedule"></b></span><span class="end">&#8250;</span></button>
+    <div class="tile"><svg class="i"><use href="#i-sprout"/></svg><span><small>Plant</small><b>Tomato</b></span>
+      <svg class="end" width="48" height="30" viewBox="0 0 48 30" aria-hidden="true"><circle cx="15" cy="18" r="11" fill="#e8321f"/><circle cx="34" cy="16" r="12" fill="#f0452c"/>
+        <path d="M9 8l6 3 6-3-4 6h-4zM28 5l6 3 6-3-4 6h-4z" fill="#2f8f2b"/></svg></div>
+  </section>
+
+  <section id="cam" class="camCard">
+    <h2><svg class="i"><use href="#i-camera"/></svg>Camera <small>(Live)</small><span class="pill"><i></i><span></span></span>
+      <button class="fullBtn" aria-label="Full screen"><svg class="i"><use href="#i-full"/></svg></button></h2>
+    <img class="live" alt="Live camera" hidden><div class="liveOff">Camera is off</div>
+    <div class="row">
+      <button class="camBtn"><svg class="i"><use href="#i-play"/></svg><span>Start Camera</span></button>
+      <button data-photo="tomato"><svg class="i"><use href="#i-camera"/></svg>Take Photo</button>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2><svg class="i"><use href="#i-spark"/></svg>AI Plant Analysis<span class="aiMark">AI</span></h2>
+    <div class="aiTop">
+      <div class="thumb">No check yet<img id="aiImg" alt="Checked area" hidden onerror="this.hidden = true"></div>
+      <div style="flex:1">
+        <span class="tag" id="aiTag">Not checked</span>
+        <div style="margin-top:6px" id="aiName">Tomato leaf</div>
+        <div>Confidence: <b id="aiConf">&ndash;</b></div>
+        <div class="meter"><i id="aiBar"></i></div>
+      </div>
+    </div>
+    <div class="advice">
+      <h3><svg class="i"><use href="#i-leaf"/></svg><span id="aiHead">How to check a leaf</span></h3>
+      <ul id="aiTips"></ul>
+    </div>
+    <p class="aiNote">Leaves only, not stems. The result can be wrong.</p>
+  </section>
+
+  <section id="powerCard">
+    <h2><svg class="i"><use href="#i-bolt"/></svg>Power</h2>
+    <div class="stats">
+      <div class="stat"><svg class="battery" width="40" height="24" viewBox="0 0 40 24"><rect x="2" y="3" width="32" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="35" y="8" width="4" height="8" fill="currentColor"/><rect id="battFill" x="6" y="7" width="0" height="10" fill="currentColor"/></svg><b id="batt">&ndash;</b></div>
+      <div class="stat"><svg class="i" style="color:#f5a30a"><use href="#i-sun"/></svg><span><small>Solar</small><b id="solar"></b></span></div>
+      <div class="stat"><svg class="i ok"><use href="#i-layers"/></svg><span><small>Load</small><b id="load"></b></span></div>
+      <div class="stat"><svg class="i ok"><use href="#i-panel"/></svg><span><small>Panel</small><b id="panel"></b></span></div>
+    </div>
+  </section>
+
+  <section id="eventsCard">
+    <h2><svg class="i"><use href="#i-clip"/></svg>Recent Events<button id="viewAll">View All &rarr;</button></h2>
+    <ul class="events" id="recent"></ul>
+  </section>
+</main>
+
+<main id="camera">
+  <section class="camCard">
+    <div class="camHead"><svg class="i"><use href="#i-camera"/></svg><h2>Camera</h2><small>(Live)</small>
+      <span class="pill"><i></i><span></span></span>
+      <button class="fullBtn" aria-label="Full screen"><svg class="i"><use href="#i-full"/></svg></button></div>
+    <img class="live" alt="Live camera" hidden><div class="liveOff">Camera is off</div>
+    <div class="row">
+      <button class="camBtn"><svg class="i"><use href="#i-play"/></svg><span>Start Camera</span></button>
+      <button data-photo="tomato"><svg class="i"><use href="#i-camera"/></svg>Take Photo</button>
+    </div>
+  </section>
+</main>
+
+<main id="test">
+  <section class="panel side">
+    <div class="head tall"><svg class="i"><use href="#i-sliders"/></svg><h2>I/O Test</h2></div>
+    <button class="item sel" data-view="out"><svg class="i"><use href="#i-pump"/></svg>Output Test<span>&#8250;</span></button>
+    <button class="item" data-view="in"><svg class="i"><use href="#i-meter"/></svg>Input Monitor<span>&#8250;</span></button>
+    <button class="item" data-view="check"><svg class="i"><use href="#i-check"/></svg>System Check<span>&#8250;</span></button>
+    <svg class="plant" viewBox="0 0 170 150" aria-hidden="true">
+      <path d="M0 105q45-30 90-8t80-6v59H0z" fill="#b9e29a"/><path d="M0 128q55-24 100-6t70-4v32H0z" fill="#7cc653"/>
+      <path d="M38 138q47-28 94 0z" fill="#6b4226"/><path d="M85 128V35" stroke="#3f8f2f" stroke-width="4" fill="none"/>
+      <g fill="#4bae3a"><ellipse cx="62" cy="42" rx="26" ry="10" transform="rotate(25 62 42)"/><ellipse cx="110" cy="48" rx="27" ry="10" transform="rotate(-22 110 48)"/>
+        <ellipse cx="86" cy="24" rx="10" ry="18"/><ellipse cx="108" cy="92" rx="20" ry="8" transform="rotate(20 108 92)"/></g>
+      <circle cx="55" cy="75" r="17" fill="#e8321f"/><circle cx="110" cy="74" r="15" fill="#f0452c"/>
+      <path d="M47 58l8 4 8-4-5 8h-6zM103 59l7 4 7-4-4 7h-6z" fill="#2f8f2b"/>
+      <path d="M142 96s-11 15-11 22a11 11 0 0 0 22 0c0-7-11-22-11-22z" fill="#38a7e8"/>
+    </svg>
+  </section>
+
+  <section class="panel output">
+    <div class="head"><svg class="i"><use href="#i-play"/></svg><h2>Output Test</h2><small>(Actuators)</small>
+      <button id="testNote" data-go="settings"></button></div>
+    <div class="outputs">
+      <div class="pumpBox">
+        <svg width="74" height="64" viewBox="0 0 74 64" aria-hidden="true"><path d="M44 4h14v18H44z" fill="#1d4f7c"/><rect x="8" y="20" width="52" height="34" rx="5" fill="#2b6ca3"/>
+          <rect x="16" y="26" width="30" height="22" fill="#dce9f4"/><path d="M18 31h26M18 37h26M18 43h26" stroke="#2b6ca3" stroke-width="2.5"/>
+          <path d="M60 30h12v14H60zM2 28h6v18H2zM12 54h46v6H12z" fill="#1d4f7c"/></svg>
+        <div><h3>Water Pump <small id="testPump"></small></h3>
+          <div class="seg"><button id="testStop">OFF</button><button data-test="pump">ON</button></div></div>
+      </div>
+      <div class="ledBox">
+        <h3><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="20" cy="12" r="11" fill="#f2231d"/>
+          <circle cx="13" cy="23" r="11" fill="#12b82f" opacity=".8"/><circle cx="27" cy="23" r="11" fill="#1f5cf0" opacity=".75"/></svg>
+          RGB LED <small>(Indicator)</small></h3>
+        <div class="leds">
+          <button data-led="red"><i style="background:#f2231d"></i>R <small>(Red)</small></button>
+          <button data-led="green"><i style="background:#12b82f"></i>G <small>(Green)</small></button>
+          <button data-led="blue"><i style="background:#1f5cf0"></i>B <small>(Blue)</small></button>
+          <button data-led="off"><svg class="i"><use href="#i-power"/></svg>OFF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel inputs">
+    <div class="head"><svg class="i"><use href="#i-meter"/></svg><h2>Input Monitor</h2><small>(Sensors)</small></div>
+    <div class="soilRow">
+      <svg class="i big"><use href="#i-sprout"/></svg>
+      <div><b>Soil Moisture</b><div id="testAdc" class="muted"></div></div>
+      <div class="miniGauge"><svg viewBox="0 0 170 92"><path d="M15 86a70 70 0 0 1 140 0" fill="none" stroke="#e4e7ec" stroke-width="16" stroke-linecap="round"/>
+        <path id="testArc" d="M15 86a70 70 0 0 1 140 0" fill="none" stroke="#54b52c" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/></svg>
+        <b id="testSoil"></b></div>
+    </div>
+    <div class="airRow">
+      <div><svg class="i" style="color:#e8321f"><use href="#i-thermo"/></svg><span><b>Temperature</b><span class="muted">No sensor</span></span></div>
+      <div><svg class="i" style="color:#1f8fe0"><use href="#i-drop"/></svg><span><b>Humidity</b><span class="muted">No sensor</span></span></div>
+    </div>
+  </section>
+
+  <section class="panel ina">
+    <div class="head"></div>
+    <div class="inaTitle"><svg width="48" height="40" viewBox="0 0 52 42" aria-hidden="true"><circle cx="40" cy="11" r="8" fill="#f9b21d"/><path d="M10 16h30l8 20H2z" fill="#1f6fd0" stroke="#bcd6f5" stroke-width="2"/><path d="M20 16l-4 20M30 16l4 20M6 26h38" stroke="#bcd6f5" stroke-width="1.5"/></svg><div><h3>INA &ndash; Solar Panel</h3><small>(Panel to SCC)</small></div></div>
+    <div class="meas"><span class="sym"><svg class="i"><use href="#i-bolt"/></svg></span>Voltage<b id="pvV">&ndash;</b></div>
+    <div class="meas"><span class="sym">A</span>Current<b id="pvA">&ndash;</b></div>
+    <div class="meas"><span class="sym">W</span>Power<b id="pvW">&ndash;</b></div>
+  </section>
+
+  <section class="panel ina">
+    <div class="head"></div>
+    <div class="inaTitle"><svg width="48" height="38" viewBox="0 0 52 40" aria-hidden="true"><rect x="2" y="3" width="48" height="34" rx="5" fill="#3b4754"/><rect x="11" y="9" width="30" height="11" rx="2" fill="#35c45a"/><circle cx="16" cy="29" r="3" fill="#35c45a"/><circle cx="26" cy="29" r="3" fill="#2f86e0"/><circle cx="36" cy="29" r="3" fill="#e8442f"/></svg><div><h3>INA &ndash; SCC Output</h3><small>(To Load)</small></div></div>
+    <div class="meas"><span class="sym"><svg class="i"><use href="#i-bolt"/></svg></span>Voltage<b id="loadV">&ndash;</b></div>
+    <div class="meas"><span class="sym">A</span>Current<b id="loadA">&ndash;</b></div>
+    <div class="meas"><span class="sym">W</span>Power<b id="loadW">&ndash;</b></div>
+  </section>
+
+  <section class="panel check" hidden>
+    <div class="head"><svg class="i"><use href="#i-check"/></svg><h2>System Check</h2></div>
+    <div id="checks"></div>
+  </section>
+</main>
+
+<main id="settings">
+  <section class="modeBar">
+    <svg class="i big"><use href="#i-gear"/></svg><h2>System Mode</h2>
+    <button data-mode="auto"><svg class="i"><use href="#i-robot"/></svg>AUTO</button>
+    <button data-mode="manual"><svg class="i"><use href="#i-hand"/></svg>MANUAL</button>
+    <div class="info"><svg class="i"><use href="#i-info"/></svg><div><b>Auto:</b> waters from the soil sensor; light follows the schedule.<br>
+      <b>Manual:</b> no automatic watering; you test the pump and light yourself.</div></div>
+  </section>
+  <section class="panel third">
+    <div class="head"><svg class="i"><use href="#i-leaf"/></svg><h2>TOMATO</h2></div>
+    <div class="fields" data-group="tomato_enabled tomato_low tomato_dry_v tomato_wet_v"></div>
+    <div class="cal"><button data-cal="tomato_dry_v"><svg class="i"><use href="#i-drop"/></svg>Use current as dry</button><button data-cal="tomato_wet_v"><svg class="i"><use href="#i-drop"/></svg>Use current as wet</button></div>
+  </section>
+  <section class="panel third">
+    <div class="head"><svg class="i"><use href="#i-drop"/></svg><h2>WATERING</h2></div>
+    <div class="fields" data-group="water_sec soak_min max_run_sec daily_max_sec"></div>
+  </section>
+  <section class="panel third">
+    <div class="head"><svg class="i"><use href="#i-bulb"/></svg><h2>GROW LIGHT</h2></div>
+    <div class="fields" data-group="led_enabled led_on led_off led_color led_brightness"></div>
+  </section>
+  <section class="panel solar">
+    <div class="head"><svg class="i"><use href="#i-panel"/></svg><h2>SOLAR POWER</h2></div>
+    <div class="fields small" data-group="panel_wp battery_ah batt_low_v batt_ok_v"></div>
+  </section>
+  <section class="panel saveCard">
+    <div class="head"><svg class="i"><use href="#i-save"/></svg><h2>SAVE</h2></div>
+    <div class="info"><svg class="i"><use href="#i-info"/></svg>Apply and save all settings to the system.
+      <button id="save" class="on"><svg class="i"><use href="#i-save"/></svg>Save Settings</button></div>
+  </section>
+</main>
+
+<section id="allEvents" hidden>
+  <h2>Events<button id="closeEvents" style="margin-left:auto">Close</button></h2>
+  <ul class="events" id="events"></ul>
+</section>
+<svg id="hills" width="1024" height="20" viewBox="0 0 1024 20" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 20V8C150-4 300 4 460 14 620 22 840 2 1024 4v16z" fill="#8fd46a"/>
+  <path d="M0 20v-6c200-10 380 8 560 4 180-4 300-16 464-8v10z" fill="#2f9e35"/>
+</svg>
+<span id="msg" role="status"></span>
+
+<script>
+const $ = id => document.getElementById(id);
+// shrink only when the window is smaller than the 7" screen; never stretch
+const fit = () => document.body.style.zoom = Math.min(1, innerWidth / 1024, innerHeight / 538);
+addEventListener("resize", fit);
+fit();
+const NAMES = {
+  tomato_enabled: "Sensor fitted", tomato_low: "Water below (%)", tomato_dry_v: "Dry voltage (V)", tomato_wet_v: "Wet voltage (V)",
+  water_sec: "Watering time (s)", soak_min: "Soak wait (min)", max_run_sec: "Longest run (s)",
+  daily_max_sec: "Daily limit (s)", led_enabled: "Light enabled", led_on: "On at", led_off: "Off at", led_color: "Colour",
+  led_brightness: "Brightness (%)", panel_wp: "Panel rating (Wp)", battery_ah: "Battery (Ah)",
+  batt_low_v: "Stop below (V)", batt_ok_v: "Resume at (V)"
+};
+const SET_ICONS = {
+  tomato_low: "i-drop", tomato_dry_v: "i-bolt", tomato_wet_v: "i-drop",
+  water_sec: "i-clock", soak_min: "i-clock", max_run_sec: "i-clock", daily_max_sec: "i-clip",
+  led_on: "i-clock", led_off: "i-clock", led_color: "i-palette", led_brightness: "i-sun",
+  panel_wp: "i-bolt", battery_ah: "i-battery", batt_low_v: "i-battery", batt_ok_v: "i-battery"
+};
+const ICONS = { camera: "i-camera", power: "i-warn", water: "i-drop", test: "i-flask", ai: "i-spark" };
+// status: [badge, heading, tips]
+const AI = {
+  none: ["Not checked", "How to check a leaf", ["Start the camera", "Fill the dashed box with one leaf", "Press Take Photo"]],
+  healthy: ["Looks healthy", "What to do", ["Only this leaf side was checked", "Check older, lower leaves too", "Look at the stem yourself"]],
+  disease: ["Possible disease", "What to do", ["Compare with reference photos", "Check other leaves and plants", "Ask an expert before spraying"]],
+  uncertain: ["Not sure", "Try again", ["Move closer, one leaf only", "Use even light, plain background", "Check the leaf yourself"]],
+  no_leaf: ["No leaf found", "Try again", ["Fill the dashed box with one leaf", "Use more light", "Press Take Photo"]],
+  unavailable: ["Check failed", "Photo was saved", ["Leaf check is not available", "Needs OpenCV and the model file", "See the program log"]]
+};
+// share of the frame height that is analysed (guide_fraction in model/tomato_leaf.json)
+const GUIDE = 0.8;
+let state = null, built = false;
+const dirty = new Set();
+
+function build(s) {
+  document.querySelectorAll("[data-group]").forEach(box => {
+    for (const key of box.dataset.group.split(" ")) {
+      const label = document.createElement("label");
+      if (SET_ICONS[key]) label.innerHTML = `<svg class="i"><use href="#${SET_ICONS[key]}"/></svg>`;
+      label.insertAdjacentHTML("beforeend", "<span></span>");
+      label.querySelector("span").textContent = NAMES[key];
+      const el = document.createElement("input");
+      el.type = typeof s[key] === "boolean" ? "checkbox" : key === "led_color" ? "color" :
+                key === "led_on" || key === "led_off" ? "time" : "number";
+      if (el.type === "number") el.step = "any";
+      el.name = key;
+      el.addEventListener("input", () => dirty.add(key));
+      label.append(el);
+      if (key === "led_brightness") {
+        const range = Object.assign(document.createElement("input"), { type: "range", min: 0, max: 100, id: "brightRange" });
+        range.addEventListener("input", () => { el.value = range.value; dirty.add(key); });
+        el.addEventListener("input", () => range.value = el.value);
+        label.append(range);
+      }
+      box.append(label);
+    }
+  });
+  built = true;
+}
+
+function fill(s) {
+  for (const el of document.querySelectorAll("[name]")) {
+    if (dirty.has(el.name)) continue;
+    if (el.type === "checkbox") el.checked = s[el.name]; else el.value = s[el.name];
+    if (el.name === "led_brightness") $("brightRange").value = s[el.name];
+  }
+}
+
+function badge(id, text, active) {
+  $(id).textContent = text;
+  $(id).classList.toggle("active", active);
+}
+
+function eventItem([ts, kind, text]) {
+  const li = document.createElement("li");
+  li.innerHTML = `<svg class="i ${kind === "power" ? "power" : ""}"><use href="#${ICONS[kind] || "i-clip"}"/></svg><b></b><span></span>`;
+  li.querySelector("b").textContent = ts.slice(11, 16);
+  li.querySelector("span").textContent = text.charAt(0).toUpperCase() + text.slice(1);
+  return li;
+}
+
+function render(d) {
+  const s = d.settings;
+  if (!built) build(s);
+  fill(s);
+
+  const z = d.zones.tomato;
+  const bad = z.enabled && z.moisture === null;
+  $("tomato").textContent = !z.enabled ? "Off" : bad ? "Sensor Error" : z.moisture + " %";
+  $("soilWarn").toggleAttribute("hidden", !bad);
+  $("arc").setAttribute("stroke-dasharray", `${z.moisture || 0} 200`);
+  $("arc").style.visibility = z.moisture ? "visible" : "hidden";
+  $("soilInfo").className = d.blocked ? "warn" : "";
+  $("soilInfo").textContent = d.blocked ? "Blocked: " + d.blocked :
+    (z.volts === null ? "No response" : z.volts + " V") + " • Water < " + s.tomato_low + "%";
+  badge("autoBadge", s.auto ? "AUTO" : "MANUAL", s.auto);
+  badge("pumpBadge", d.relays.pump ? "ON " + d.left.pump + " s" : "OFF", d.relays.pump);
+  badge("ledBadge", d.led ? "ON" : "OFF", d.led);
+  $("schedule").textContent = s.led_on + " – " + s.led_off;
+
+  const { pv, load } = d.power;
+  $("batt").textContent = d.battery_pct === null ? "–" : d.battery_pct + "%";
+  $("battFill").setAttribute("width", (d.battery_pct || 0) * 0.24);
+  $("powerCard").classList.toggle("low", d.battery_low);
+  $("solar").textContent = pv ? pv.v.toFixed(2) + " V" : "N/A";
+  $("load").textContent = load ? (Math.abs(load.v * load.a) < 0.005 ? 0 : load.v * load.a).toFixed(2) + " W" : "N/A";
+  $("panel").textContent = s.panel_wp > 0 ? s.panel_wp + " Wp" : "N/A";
+
+  showTest(d, s);
+  showAnalysis(d.analysis);
+  showCamera(d.camera_on);
+  $("recent").replaceChildren(...d.events.slice(0, 2).map(eventItem));
+  $("events").replaceChildren(...d.events.map(eventItem));
+}
+
+let shown;
+function showAnalysis(a) {
+  const key = a ? a.time : "";
+  if (key === shown) return;
+  shown = key;
+  const status = a && AI[a.status] ? a.status : "none";
+  const [badgeText, head, tips] = AI[status];
+  $("aiTag").textContent = badgeText;
+  $("aiTag").className = "tag " + status;
+  // an unsure result must not look like a diagnosis
+  $("aiName").textContent = !a || !a.label ? "Tomato leaf" : (status === "uncertain" ? "Closest: " : "") + a.label;
+  const pct = a && a.confidence !== null ? Math.round(a.confidence * 100) : null;
+  $("aiConf").textContent = pct === null ? "\u2013" : pct + "%";
+  $("aiBar").style.width = (pct || 0) + "%";
+  $("aiHead").textContent = head;
+  $("aiTips").replaceChildren(...tips.map(t => Object.assign(document.createElement("li"), { textContent: t })));
+  $("aiImg").hidden = !a || status === "unavailable";
+  if (!$("aiImg").hidden) $("aiImg").src = "/analysis.jpg?" + encodeURIComponent(a.time);
+}
+
+// dashed square over the live view: the part of the picture that is analysed
+function placeGuides() {
+  document.querySelectorAll(".camCard").forEach(card => {
+    const img = card.querySelector(".live");
+    let box = card.querySelector(".guide");
+    if (!box) card.append(box = Object.assign(document.createElement("div"), { className: "guide" }));
+    box.hidden = img.hidden || !img.naturalWidth;
+    if (box.hidden) return;
+    const fit = getComputedStyle(img).objectFit === "contain" ? Math.min : Math.max;
+    const scale = fit(img.clientWidth / img.naturalWidth, img.clientHeight / img.naturalHeight);
+    const side = Math.min(img.naturalWidth, img.naturalHeight) * GUIDE * scale;
+    const w = Math.min(side, img.clientWidth), h = Math.min(side, img.clientHeight);
+    Object.assign(box.style, { width: w + "px", height: h + "px",
+      left: img.offsetLeft + (img.clientWidth - w) / 2 + "px", top: img.offsetTop + (img.clientHeight - h) / 2 + "px" });
+  });
+}
+
+function showTest(d, s) {
+  document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", (b.dataset.mode === "auto") === s.auto));
+  $("testNote").textContent = s.auto ? "Set Manual in Settings to test" : "Manual mode: no auto watering";
+  document.querySelectorAll("[data-test], [data-led], #testStop").forEach(b => b.disabled = s.auto);
+  document.querySelectorAll("[data-led]").forEach(b => b.classList.toggle("on", !s.auto && b.dataset.led === d.led_test));
+  document.querySelector("[data-test]").classList.toggle("on", d.relays.pump);
+  $("testStop").classList.toggle("on", !s.auto && !d.relays.pump);
+  $("testPump").textContent = d.relays.pump ? d.left.pump + " s left" : "";
+
+  const z = d.zones.tomato, { pv, load } = d.power;
+  $("testAdc").textContent = z.volts === null ? "ADC not found" : "ADC: " + z.volts + " V";
+  $("testSoil").textContent = z.moisture === null ? "\u2013" : z.moisture + "%";
+  $("testArc").setAttribute("stroke-dasharray", `${z.moisture || 0} 200`);
+  $("testArc").style.visibility = z.moisture ? "visible" : "hidden";
+  const two = v => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);     // never "-0.00"
+  for (const [prefix, p] of [["pv", pv], ["load", load]]) {
+    $(prefix + "V").textContent = p ? two(p.v) + " V" : "\u2013";
+    $(prefix + "A").textContent = p ? two(p.a) + " A" : "\u2013";
+    $(prefix + "W").textContent = p ? two(p.v * p.a) + " W" : "\u2013";
+  }
+  $("checks").replaceChildren(...[
+    ["Soil sensor ADC (ADS1115, 0x48)", z.volts !== null, "OK", "NOT FOUND"],
+    ["Solar INA219 (0x40)", !!pv, "OK", "NOT FOUND"],
+    ["Load INA219 (0x41)", !!load, "OK", "NOT FOUND"],
+    ["Battery voltage", !!load && !d.battery_low, "OK", load ? "Low or not connected" : "No data"],
+    ["USB camera", d.camera_on, "Running", "Off (start it on the Camera page)"],
+    ["Temperature / humidity sensor", false, "", "Not fitted"],
+  ].map(([name, good, yes, no]) => {
+    const p = document.createElement("p"), v = document.createElement("b");
+    p.textContent = name;
+    v.className = good ? "ok" : "warn";
+    v.textContent = good ? yes : no;
+    p.append(v);
+    return p;
+  }));
+}
+
+function showCamera(on) {
+  document.querySelectorAll(".live").forEach(i => { i.hidden = !on; if (!on) i.removeAttribute("src"); });
+  document.querySelectorAll(".liveOff").forEach(x => x.hidden = on);
+  document.querySelectorAll(".camBtn").forEach(b => {
+    b.classList.toggle("on", on);
+    b.querySelector("span").textContent = on ? "Stop Camera" : "Start Camera";
+    b.querySelector("use")?.setAttribute("href", on ? "#i-stop" : "#i-play");
+  });
+  document.querySelectorAll(".pill").forEach(x => {
+    x.classList.toggle("on", on);
+    x.querySelector("span").textContent = on ? "Online" : "Off";
+  });
+}
+
+let loading = 0;
+function nextFrame() {
+  const img = document.querySelector("main.show .live");
+  if (!img || !state || !state.camera_on || document.hidden || Date.now() - loading < 2000) return;
+  loading = Date.now();
+  img.onload = img.onerror = () => loading = 0;
+  img.src = "/frame.jpg?" + loading;
+}
+
+let msgTimer;
+function say(text) {
+  $("msg").textContent = text;
+  clearTimeout(msgTimer);
+  if (text) msgTimer = setTimeout(() => $("msg").textContent = "", 4000);
+}
+
+async function post(url, body) {
+  say("");
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const error = (await r.json()).error;
+    say(error);
+    await poll();
+    return !error;
+  } catch {
+    say("No connection");
+    return false;
+  }
+}
+
+async function poll() {
+  try {
+    const d = await (await fetch("/api/state")).json();
+    if (d.zones) { state = d; render(d); }
+  } catch { say("No connection"); }
+}
+
+const settings = values => post("/api/command", { cmd: "settings", values });
+
+const showTab = name => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
+  document.querySelectorAll("main").forEach(m => m.classList.toggle("show", m.id === name));
+};
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => showTab(b.dataset.go));
+$("pump").onclick = () => state && post("/api/command", { cmd: "relay", name: "pump", on: !state.relays.pump });
+document.querySelectorAll(".fullBtn").forEach(b => b.onclick = () => b.closest(".camCard").classList.toggle("full"));
+$("viewAll").onclick = () => $("allEvents").hidden = false;
+$("closeEvents").onclick = () => $("allEvents").hidden = true;
+document.querySelectorAll("[data-photo]").forEach(b => b.onclick = async () => {
+  if (!await post("/api/photo", { plant: b.dataset.photo })) return;
+  say("Photo saved");
+});
+document.querySelectorAll(".camBtn").forEach(b => b.onclick = () => state && post("/api/command", { cmd: "camera", on: !state.camera_on }));
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => settings({ auto: b.dataset.mode === "auto" }));
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-view]").forEach(x => x.classList.toggle("sel", x === b));
+  const check = b.dataset.view === "check";
+  document.querySelectorAll("#test .panel:not(.side)").forEach(p => p.hidden = p.classList.contains("check") !== check);
+});
+document.querySelectorAll("[data-test]").forEach(b => b.onclick = () => post("/api/command", { cmd: "test", device: b.dataset.test }));
+document.querySelectorAll("[data-led]").forEach(b => b.onclick = () => post("/api/command", { cmd: "test", device: "led", colour: b.dataset.led }));
+$("testStop").onclick = () => post("/api/command", { cmd: "relay", name: "pump", on: false });
+document.querySelectorAll("[data-cal]").forEach(b => b.onclick = () => {
+  const volts = state && state.zones[b.dataset.cal.split("_")[0]].volts;
+  if (volts === null) return say("No sensor reading");
+  dirty.delete(b.dataset.cal);
+  settings({ [b.dataset.cal]: volts });
+});
+$("save").onclick = async () => {
+  const values = {};
+  for (const key of dirty) {
+    const el = document.querySelector(`[name="${key}"]`);
+    values[key] = el.type === "checkbox" ? el.checked : el.value;
+  }
+  const sent = [...dirty];
+  if (await settings(values)) { sent.forEach(k => dirty.delete(k)); fill(state.settings); say("Saved"); }
+};
+
+showTab(location.hash.slice(1) && $(location.hash.slice(1)) ? location.hash.slice(1) : "home");
+poll();
+setInterval(poll, 1000);
+setInterval(nextFrame, 150);
+setInterval(placeGuides, 200);
+</script>
+</body>
+</html>

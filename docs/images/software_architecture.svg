@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 540" width="1270" height="540" font-family="Segoe UI, Arial, sans-serif">
+<title>Software Architecture</title><defs>
+<marker id="m-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb2"/></marker>
+<marker id="m-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="m-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#148f77"/></marker>
+<marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34495e"/></marker>
+</defs><rect width="1270" height="540" fill="#ffffff"/>
+<text x="635" y="32" font-size="22" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Software Architecture</text>
+<rect x="15" y="55" width="200" height="460" rx="12" fill="#eef4fb"/>
+<text x="29" y="505" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">USERS</text>
+<rect x="275" y="55" width="720" height="460" rx="12" fill="#e9f6ee"/>
+<text x="289" y="505" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">PYTHON PROGRAM ON THE RASPBERRY PI</text>
+<rect x="1055" y="55" width="200" height="460" rx="12" fill="#f4f1fa"/>
+<text x="1069" y="505" font-size="13" fill="#6b7785" text-anchor="start" font-weight="700" letter-spacing="2">DEVICES AND FILES</text>
+<path d="M200 201L245 201L245 235.5L290 235.5" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M200 301L245 301L245 266.5L290 266.5" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M460 251L505 251L505 251.1L550 251.1" fill="none" stroke="#1f6fb2" stroke-width="2" marker-start="url(#m-signal)" marker-end="url(#m-signal)"/>
+<path d="M720 120.9L765 120.9L765 121L810 121" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M720 261L810 261" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M720 356.1L765 356.1L765 356L810 356" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M980 121L1070 121" fill="none" stroke="#1f6fb2" stroke-width="2" marker-start="url(#m-signal)" marker-end="url(#m-signal)"/>
+<path d="M980 261L1070 261" fill="none" stroke="#1f6fb2" stroke-width="2" marker-start="url(#m-signal)" marker-end="url(#m-signal)"/>
+<path d="M980 356L1070 356" fill="none" stroke="#1f6fb2" stroke-width="2" marker-end="url(#m-signal)"/>
+<path d="M635 390L635 425" fill="none" stroke="#1f6fb2" stroke-width="2" marker-start="url(#m-signal)" marker-end="url(#m-signal)"/>
+<rect x="30" y="170" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="115" y="198" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">7" touch screen</text>
+<text x="115" y="215" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">app window</text>
+<rect x="30" y="270" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="115" y="298" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">PC browser</text>
+<text x="115" y="315" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">same network</text>
+<rect x="290" y="220" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="375" y="248" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Dashboard</text>
+<text x="375" y="265" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">static/index.html</text>
+<rect x="550" y="90" width="170" height="300" rx="8" fill="#ffffff" stroke="#1e7d4b" stroke-width="2.5"/>
+<text x="635" y="221" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">app.py</text>
+<text x="635" y="238" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">HTTP server</text>
+<text x="635" y="254" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">control loop</text>
+<text x="635" y="270" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">log and photos</text>
+<rect x="810" y="90" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="895" y="118" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">controller.py</text>
+<text x="895" y="135" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">all decisions</text>
+<rect x="810" y="230" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="895" y="258" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">camera.py</text>
+<text x="895" y="275" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">live view, photos</text>
+<rect x="810" y="325" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="895" y="353" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">disease.py</text>
+<text x="895" y="370" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">leaf check</text>
+<rect x="1070" y="90" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="1155" y="118" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">hardware.py</text>
+<text x="1155" y="135" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">relay, LED, sensors</text>
+<rect x="1070" y="230" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="1155" y="258" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">USB camera</text>
+<text x="1155" y="275" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">/dev/video0</text>
+<rect x="1070" y="325" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="1155" y="353" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Leaf model</text>
+<text x="1155" y="370" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">ONNX file</text>
+<rect x="550" y="425" width="170" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="635" y="453" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">data/</text>
+<text x="635" y="470" font-size="12.5" fill="#566573" text-anchor="middle" font-weight="400" letter-spacing="0">settings, log, photos</text>
+<text x="482.5" y="245" font-size="12" fill="#1f6fb2" text-anchor="middle" font-weight="400" letter-spacing="0">HTTP</text>
+</svg>

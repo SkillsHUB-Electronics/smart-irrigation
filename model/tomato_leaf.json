@@ -1,0 +1,58 @@
+{
+  "input_size": 224,
+  "guide_fraction": 0.8,
+  "min_confidence": 0.85,
+  "min_leaf_fraction": 0.15,
+  "architecture": "MobileNetV2 (torchvision, ImageNet weights IMAGENET1K_V2), fine-tuned",
+  "trained": "2026-12-01",
+  "training_images": {
+    "plantvillage": 13098,
+    "plantdoc": 550
+  },
+  "data": [
+    "PlantVillage, https://huggingface.co/datasets/mohanty/PlantVillage, CC BY-SA 3.0",
+    "PlantDoc, https://github.com/pratikkayal/PlantDoc-Dataset, CC BY 4.0"
+  ],
+  "classes": [
+    {
+      "id": "bacterial_spot",
+      "name": "Bacterial spot"
+    },
+    {
+      "id": "early_blight",
+      "name": "Early blight"
+    },
+    {
+      "id": "late_blight",
+      "name": "Late blight"
+    },
+    {
+      "id": "leaf_mold",
+      "name": "Leaf mold"
+    },
+    {
+      "id": "septoria_leaf_spot",
+      "name": "Septoria leaf spot"
+    },
+    {
+      "id": "spider_mites",
+      "name": "Spider mites"
+    },
+    {
+      "id": "target_spot",
+      "name": "Target spot"
+    },
+    {
+      "id": "yellow_leaf_curl_virus",
+      "name": "Yellow leaf curl virus"
+    },
+    {
+      "id": "mosaic_virus",
+      "name": "Mosaic virus"
+    },
+    {
+      "id": "healthy",
+      "name": "Healthy"
+    }
+  ]
+}

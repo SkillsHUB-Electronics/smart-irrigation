@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1260" width="760" height="1260" font-family="Segoe UI, Arial, sans-serif">
+<title>Watering Control – one cycle per second</title><defs>
+<marker id="m-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb2"/></marker>
+<marker id="m-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="m-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#148f77"/></marker>
+<marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34495e"/></marker>
+</defs><rect width="760" height="1260" fill="#ffffff"/>
+<text x="380" y="32" font-size="22" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Watering Control – one cycle per second</text>
+<path d="M280 108L280 150" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 212L280 252" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 314L280 354" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 416L280 456" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 552L280 596" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 692L280 736" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 832L280 876" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 972L280 1016" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 1078L280 1118" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M280 1180L280 1212" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 504L480 504" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M710 504L735 504L735 1149L410 1149" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 644L735 644L735 1149L410 1149" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 784L735 784L735 1149L410 1149" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M410 924L735 924L735 1149L410 1149" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<path d="M200 1232L70 1232L70 84L150 84" fill="none" stroke="#34495e" stroke-width="2" marker-end="url(#m-flow)"/>
+<rect x="150" y="60" width="260" height="48" rx="24.0" fill="#e9f6ee" stroke="#1e7d4b" stroke-width="1.5"/>
+<text x="280" y="89" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Start of cycle</text>
+<path d="M164 150H410L396 212H150Z" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="177" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Read soil sensor,</text>
+<text x="280" y="195" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">solar and load power</text>
+<rect x="150" y="252" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="279" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Set or clear the</text>
+<text x="280" y="297" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">battery lock</text>
+<rect x="150" y="354" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="381" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Stop the pump if its</text>
+<text x="280" y="399" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">time is up or locked</text>
+<path d="M280.0 456L410 504.0L280.0 552L150 504.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="509" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Mode is AUTO?</text>
+<path d="M280.0 596L410 644.0L280.0 692L150 644.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="640" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Soil below the</text>
+<text x="280" y="658" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">threshold?</text>
+<path d="M280.0 736L410 784.0L280.0 832L150 784.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="780" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Soak time over</text>
+<text x="280" y="798" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">and pump off?</text>
+<path d="M280.0 876L410 924.0L280.0 972L150 924.0Z" fill="#fff8e6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="280" y="920" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Battery and daily</text>
+<text x="280" y="938" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">limit OK?</text>
+<rect x="150" y="1016" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="1043" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Run the pump and</text>
+<text x="280" y="1061" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">start the soak wait</text>
+<rect x="150" y="1118" width="260" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="280" y="1145" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Set the RGB LED</text>
+<text x="280" y="1163" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">(schedule or test)</text>
+<rect x="200" y="1212" width="160" height="40" rx="20.0" fill="#e9f6ee" stroke="#1e7d4b" stroke-width="1.5"/>
+<text x="280" y="1237" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Wait 1 s</text>
+<rect x="480" y="473" width="230" height="62" rx="8" fill="#ffffff" stroke="#34495e" stroke-width="1.5"/>
+<text x="595" y="500" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">Manual: only tests</text>
+<text x="595" y="518" font-size="15" fill="#1b2631" text-anchor="middle" font-weight="600" letter-spacing="0">from the Test page</text>
+<text x="294.72" y="568" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="294.72" y="708" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="294.72" y="848" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="294.72" y="988" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">yes</text>
+<text x="427.48" y="498" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+<text x="427.48" y="638" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+<text x="427.48" y="778" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+<text x="427.48" y="918" font-size="12" fill="#34495e" text-anchor="middle" font-weight="400" letter-spacing="0">no</text>
+</svg>
